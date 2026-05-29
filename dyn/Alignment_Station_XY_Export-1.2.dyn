@@ -1,0 +1,1034 @@
+{
+  "Uuid": "ff943a6d-868b-42aa-bcc1-0fb5b1592e8a",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Alignment_Station_XY_Export-1.2",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "bf80d8a80f634c998f60d37919358c2a",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "1ef8cb9caf5d4d44a76af07554cb6da8",
+          "Name": "alignment",
+          "Description": "Autodesk.Civil.DynamoNodes.Alignment",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e9622b620a974a999f0339c9578ca7c9",
+          "Name": "station",
+          "Description": "double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b17ef7cc0f4b4b658a8959271a53475b",
+          "Name": "offset",
+          "Description": "double\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e490bd99310843be912374868906a190",
+          "Name": "CoordinateSystem",
+          "Description": "CoordinateSystem",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.Civil.DynamoNodes.Alignment.CoordinateSystemByStationOffset@double,double",
+      "Replication": "Auto",
+      "Description": "Get the coordinate system for a specified station and offset.\n\nAlignment.CoordinateSystemByStationOffset (station: double, offset: double = 0): CoordinateSystem"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "fa81c81680014358ab89a01883cced2e",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "c722e62252bb47bba55ced38d4c94b5a",
+          "Name": "coordinateSystem",
+          "Description": "Autodesk.DesignScript.Geometry.CoordinateSystem",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f052a5f0f9c04ebd879929e75d14a6d8",
+          "Name": "Point",
+          "Description": "Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.CoordinateSystem.Origin",
+      "Replication": "Auto",
+      "Description": "Creates a Point representing the CoordinateSystem origin.\n\nCoordinateSystem.Origin: Point"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "61c79306b5b0446ea65adbdcccd7a7a6",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "372755097b9e4d5ab7cd838092441e79",
+          "Name": "point",
+          "Description": "Autodesk.DesignScript.Geometry.Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e2ed6c422193446ca0129578163ae2de",
+          "Name": "double",
+          "Description": "double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.X",
+      "Replication": "Auto",
+      "Description": "Get the X component of a Point\n\nPoint.X: double"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "adc07e64830741438b974382367cbc6e",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "bd3a4364120c4f3ca9144f860eaf7c9f",
+          "Name": "point",
+          "Description": "Autodesk.DesignScript.Geometry.Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "855eeafff41745cc85f260f6f856d8ca",
+          "Name": "double",
+          "Description": "double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.Y",
+      "Replication": "Auto",
+      "Description": "Get the Y component of a Point\n\nPoint.Y: double"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "Id": "3d3aaf25b88441b2a8046b0357da1831",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "c8b9d8aa5f8a4d6fb25c649414edf715",
+          "Name": "item0",
+          "Description": "Item Index #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c90c468c5d554e9cae675e5acaa5ed73",
+          "Name": "item1",
+          "Description": "Item Index #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "eaa394d6ddc34d128cdc2f2f78648113",
+          "Name": "item2",
+          "Description": "Item Index #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "06a9209d9cbc4d9092415101f7d4f6c2",
+          "Name": "list",
+          "Description": "A list (type: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Makes a new list from the given inputs"
+    },
+    {
+      "ConcreteType": "Autodesk.Civil.DynamoNodes.Alignments, Civil3DNodesUI",
+      "Id": "09a60f1c077948b2a485963ce1d70fd2",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "d1ee6f4da4874f74ac3731090425732d",
+          "Name": "document",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7322e34f141945e2a8d3efee83084b66",
+          "Name": "Alignment[]",
+          "Description": "Alignment[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select all alignments in the drawing."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "db1ab55c48324423ad19529ac46e7090",
+      "NodeType": "FunctionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "07f2e181cf3c4ab08bf1074c9ed83393",
+          "Name": "Document",
+          "Description": "Document",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.AutoCAD.DynamoNodes.Document.Current",
+      "Replication": "Auto",
+      "Description": "Get the current AutoCAD document.\n\nDocument.Current: Document"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo Python - Build Excel export table\n# IN[0] alignment name or names\n# IN[1] station values\n# IN[2] X values\n# IN[3] Y values\n# IN[4] offset value or values\n\ndef flatten(value):\n    if value is None:\n        return []\n    if isinstance(value, (list, tuple)):\n        result = []\n        for item in value:\n            result.extend(flatten(item))\n        return result\n    return [value]\n\ndef pick(values, index, default=None):\n    if not values:\n        return default\n    if len(values) == 1:\n        return values[0]\n    if index < len(values):\n        return values[index]\n    return values[-1]\n\nnames = flatten(IN[0])\nstations = flatten(IN[1])\nxs = flatten(IN[2])\nys = flatten(IN[3])\noffsets = flatten(IN[4]) if len(IN) > 4 else [0]\n\nrows = [[\"AlignmentName\", \"Station\", \"X\", \"Y\", \"Offset\"]]\ncount = min(len(stations), len(xs), len(ys))\n\nfor i in range(count):\n    rows.append([\n        str(pick(names, i, \"\")),\n        stations[i],\n        xs[i],\n        ys[i],\n        pick(offsets, i, 0)\n    ])\n\nOUT = rows",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "5ca06318886a475dbcb8cf77b156bc88",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "076d011f60844345905f5880c69eb540",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e0bbbea616104e91bd3ba6782a658017",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "296e828478b644399262d39842e0081c",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fc807c810ad845f9935694b326a22a98",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e66e8519874d4b508484b77aa63cd44f",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c69cb18e463c4ab2bbc28bede783251a",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "bf2ce94d00214b71aaab1e5074bb9bbf",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9fac695e02954dc38dff2dec4781f3f8",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo Python - 选择路线 + 输入桩号间距 + 输出桩号列表\r\n# IN[0] = Alignments 节点输出的 Alignment[]\r\n\r\nimport clr\r\n\r\nclr.AddReference(\"System.Windows.Forms\")\r\nclr.AddReference(\"System.Drawing\")\r\n\r\nfrom System.Windows.Forms import (\r\n    Form, ComboBox, Button, Label, TextBox,\r\n    DialogResult, FormStartPosition\r\n)\r\nfrom System.Drawing import Point, Size\r\n\r\n\r\ndef flatten(value):\r\n    if value is None:\r\n        return []\r\n    if isinstance(value, list):\r\n        result = []\r\n        for item in value:\r\n            result.extend(flatten(item))\r\n        return result\r\n    return [value]\r\n\r\n\r\ndef make_stations(start_station, end_station, step):\r\n    stations = []\r\n    current = start_station\r\n\r\n    while current <= end_station:\r\n        stations.append(current)\r\n        current += step\r\n\r\n    if stations and stations[-1] < end_station:\r\n        stations.append(end_station)\r\n\r\n    return stations\r\n\r\n\r\nalignments = flatten(IN[0])\r\n\r\nnames = []\r\nfor alignment in alignments:\r\n    try:\r\n        names.append(str(alignment.Name))\r\n    except:\r\n        names.append(str(alignment))\r\n\r\n\r\nif not alignments:\r\n    OUT = [None, [], \"\", None, None, None]\r\nelse:\r\n    form = Form()\r\n    form.Text = \"选择导出路线\"\r\n    form.Size = Size(460, 210)\r\n    form.StartPosition = FormStartPosition.CenterScreen\r\n\r\n    label_alignment = Label()\r\n    label_alignment.Text = \"请选择一条路线：\"\r\n    label_alignment.Location = Point(20, 20)\r\n    label_alignment.Size = Size(400, 24)\r\n    form.Controls.Add(label_alignment)\r\n\r\n    combo = ComboBox()\r\n    combo.Location = Point(20, 50)\r\n    combo.Size = Size(400, 24)\r\n    combo.DropDownStyle = 2\r\n\r\n    for name in names:\r\n        combo.Items.Add(name)\r\n\r\n    combo.SelectedIndex = 0\r\n    form.Controls.Add(combo)\r\n\r\n    label_step = Label()\r\n    label_step.Text = \"桩号间距：\"\r\n    label_step.Location = Point(20, 85)\r\n    label_step.Size = Size(100, 24)\r\n    form.Controls.Add(label_step)\r\n\r\n    step_box = TextBox()\r\n    step_box.Location = Point(120, 82)\r\n    step_box.Size = Size(120, 24)\r\n    step_box.Text = \"50\"\r\n    form.Controls.Add(step_box)\r\n\r\n    ok_button = Button()\r\n    ok_button.Text = \"确定\"\r\n    ok_button.Location = Point(250, 125)\r\n    ok_button.DialogResult = DialogResult.OK\r\n    form.Controls.Add(ok_button)\r\n\r\n    cancel_button = Button()\r\n    cancel_button.Text = \"取消\"\r\n    cancel_button.Location = Point(335, 125)\r\n    cancel_button.DialogResult = DialogResult.Cancel\r\n    form.Controls.Add(cancel_button)\r\n\r\n    form.AcceptButton = ok_button\r\n    form.CancelButton = cancel_button\r\n\r\n    result = form.ShowDialog()\r\n\r\n    if result == DialogResult.OK:\r\n        selected_index = combo.SelectedIndex\r\n        selected_alignment = alignments[selected_index]\r\n        selected_name = names[selected_index]\r\n\r\n        try:\r\n            step = float(step_box.Text)\r\n            start_station = float(selected_alignment.StartStation)\r\n            end_station = float(selected_alignment.EndStation)\r\n\r\n            if step <= 0:\r\n                stations = []\r\n            else:\r\n                stations = make_stations(start_station, end_station, step)\r\n\r\n            OUT = {\r\n    \"alignment\": selected_alignment,\r\n    \"stations\": stations,\r\n    \"alignmentName\": selected_name,\r\n    \"startStation\": start_station,\r\n    \"endStation\": end_station,\r\n    \"step\": step\r\n}\r\n\r\n        except Exception as e:\r\n            OUT = [selected_alignment, [], selected_name, None, None, str(e)]\r\n\r\n    else:\r\n        OUT = [None, [], \"\", None, None, None]",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "b1349b369f524adaaafb6bd9a3c88d95",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "f23bf473b75d432b86a86dbd5904d7df",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "eeefc27dd3e7460b88b8ea6d0451a46e",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "38570cc4c7604db8b46e105d20be678c",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "49c2ef9336f84416a2e44909ac2384da",
+          "Name": "dictionary",
+          "Description": "DesignScript.Builtin.Dictionary",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e6b203fc1d0a417bbb168ef0924b8e02",
+          "Name": "key",
+          "Description": "The key in the Dictionary to obtain value for\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e8f586719664f24b2dee5a5385bab37",
+          "Name": "value",
+          "Description": "Value at the specified key or null if it is not set",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DesignScript.Builtin.Dictionary.ValueAtKey@string",
+      "Replication": "Auto",
+      "Description": "Obtain the value at a specified key\n\nDictionary.ValueAtKey (key: string): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "bc0759f6b3b541c39ba5a5bd5b4c4cad",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "53589612ce0f40d394dc175fe41385b4",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string",
+      "InputValue": "alignmentName"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "cf104c207ea04a5d9224120f8d38d0b7",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "7e5a407c2956482092e2feaee5035bc4",
+          "Name": "dictionary",
+          "Description": "DesignScript.Builtin.Dictionary",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "930561075344453e84f61a1eeb086777",
+          "Name": "key",
+          "Description": "The key in the Dictionary to obtain value for\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "99c67df8dfed499baa06b670c76ca5e8",
+          "Name": "value",
+          "Description": "Value at the specified key or null if it is not set",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DesignScript.Builtin.Dictionary.ValueAtKey@string",
+      "Replication": "Auto",
+      "Description": "Obtain the value at a specified key\n\nDictionary.ValueAtKey (key: string): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "7d3d2de371b545818bcc87e130929b47",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "99e9340bae764f2898ec72a03e46deae",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string",
+      "InputValue": "alignment"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "64768d49cd3f4e20aa0b76203aa4d17b",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "5e671e40587b427aa7c737fa54b1def5",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string",
+      "InputValue": "stations"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "39c6e30654934224a0e0d5698cd011ae",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "f88dec614e434033a373b37671408c26",
+          "Name": "dictionary",
+          "Description": "DesignScript.Builtin.Dictionary",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d5a29c3231724d068d0b44f783b3426f",
+          "Name": "key",
+          "Description": "The key in the Dictionary to obtain value for\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c68bae2f2d0e403389c948952a8c4f99",
+          "Name": "value",
+          "Description": "Value at the specified key or null if it is not set",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DesignScript.Builtin.Dictionary.ValueAtKey@string",
+      "Replication": "Auto",
+      "Description": "Obtain the value at a specified key\n\nDictionary.ValueAtKey (key: string): var[]..[]"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo Python - 弹窗选择保存位置并写入 CSV\r\n# IN[0] = rows 二维表\r\n\r\nimport clr\r\nimport csv\r\nimport codecs\r\nimport os\r\n\r\nclr.AddReference(\"System.Windows.Forms\")\r\n\r\nfrom System.Windows.Forms import SaveFileDialog, DialogResult\r\n\r\nrows = IN[0]\r\n\r\nif not rows:\r\n    OUT = \"没有可导出的数据\"\r\nelse:\r\n    dialog = SaveFileDialog()\r\n    dialog.Title = \"保存 CSV 文件\"\r\n    dialog.Filter = \"CSV 文件 (*.csv)|*.csv|所有文件 (*.*)|*.*\"\r\n    dialog.DefaultExt = \"csv\"\r\n    dialog.FileName = \"alignment_points.csv\"\r\n    dialog.OverwritePrompt = True\r\n\r\n    result = dialog.ShowDialog()\r\n\r\n    if result == DialogResult.OK:\r\n        file_path = dialog.FileName\r\n\r\n        folder = os.path.dirname(file_path)\r\n        if folder and not os.path.exists(folder):\r\n            os.makedirs(folder)\r\n\r\n        with codecs.open(file_path, \"w\", \"utf-8-sig\") as f:\r\n            writer = csv.writer(f, lineterminator=\"\\n\")\r\n            for row in rows:\r\n                writer.writerow(row)\r\n\r\n        OUT = \"CSV 已导出: \" + file_path\r\n    else:\r\n        OUT = \"已取消导出\"",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "3a944d69f5e14083b06818d0be3dcd87",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "b46662ea7881460995ebd05834397581",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e4484ce93ff94a6c9b1af41b12b7a782",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "e490bd99310843be912374868906a190",
+      "End": "c722e62252bb47bba55ced38d4c94b5a",
+      "Id": "4e1d8adfe9f041329825a91a4b2bcb44",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f052a5f0f9c04ebd879929e75d14a6d8",
+      "End": "372755097b9e4d5ab7cd838092441e79",
+      "Id": "133ddde6cad6494dae1f6af64575c1f4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f052a5f0f9c04ebd879929e75d14a6d8",
+      "End": "bd3a4364120c4f3ca9144f860eaf7c9f",
+      "Id": "6bb9c573db7f4ee487bc00977f2dc749",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e2ed6c422193446ca0129578163ae2de",
+      "End": "c90c468c5d554e9cae675e5acaa5ed73",
+      "Id": "f7ac46796ef6453b88187519794bf1f3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e2ed6c422193446ca0129578163ae2de",
+      "End": "296e828478b644399262d39842e0081c",
+      "Id": "7aa58eae65e640408b9da35f3a6a45d4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "855eeafff41745cc85f260f6f856d8ca",
+      "End": "eaa394d6ddc34d128cdc2f2f78648113",
+      "Id": "098a3d964dda4d2c843d2e36d69e9c4d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "855eeafff41745cc85f260f6f856d8ca",
+      "End": "fc807c810ad845f9935694b326a22a98",
+      "Id": "8b214e78957748e384d7c65ab58bca7b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "06a9209d9cbc4d9092415101f7d4f6c2",
+      "End": "e0bbbea616104e91bd3ba6782a658017",
+      "Id": "2360b527e4704e36af2e08e1fc554592",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7322e34f141945e2a8d3efee83084b66",
+      "End": "f23bf473b75d432b86a86dbd5904d7df",
+      "Id": "b6116fa5abea4c20834bf414700ceb0c",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "07f2e181cf3c4ab08bf1074c9ed83393",
+      "End": "d1ee6f4da4874f74ac3731090425732d",
+      "Id": "b126e9a1ba1d40beba23d88918d29528",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c69cb18e463c4ab2bbc28bede783251a",
+      "End": "b46662ea7881460995ebd05834397581",
+      "Id": "77044a22a621460d967536aeff9b52d4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9fac695e02954dc38dff2dec4781f3f8",
+      "End": "e66e8519874d4b508484b77aa63cd44f",
+      "Id": "00fcd5dbeab046c1b90ebadb0d2b98d1",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "eeefc27dd3e7460b88b8ea6d0451a46e",
+      "End": "49c2ef9336f84416a2e44909ac2384da",
+      "Id": "c924651f3c184f52b4d5b6a8df1e23c6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "eeefc27dd3e7460b88b8ea6d0451a46e",
+      "End": "7e5a407c2956482092e2feaee5035bc4",
+      "Id": "a34739b4438b46afbc75d1d231355802",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "eeefc27dd3e7460b88b8ea6d0451a46e",
+      "End": "f88dec614e434033a373b37671408c26",
+      "Id": "bb2a53ae90e1414fba76f7336c4611f6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7e8f586719664f24b2dee5a5385bab37",
+      "End": "076d011f60844345905f5880c69eb540",
+      "Id": "2fbd00ecaef94bec96727949dca3899d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "53589612ce0f40d394dc175fe41385b4",
+      "End": "e6b203fc1d0a417bbb168ef0924b8e02",
+      "Id": "3f0debe024e4443493b6e4e7d2425e1d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "99c67df8dfed499baa06b670c76ca5e8",
+      "End": "1ef8cb9caf5d4d44a76af07554cb6da8",
+      "Id": "9c92687d67814c648e831ba79db1eea7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "99e9340bae764f2898ec72a03e46deae",
+      "End": "930561075344453e84f61a1eeb086777",
+      "Id": "ab94473cc73b4689b2d628c55e375999",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5e671e40587b427aa7c737fa54b1def5",
+      "End": "d5a29c3231724d068d0b44f783b3426f",
+      "Id": "f921e6cb93284bc086c12fc860208491",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c68bae2f2d0e403389c948952a8c4f99",
+      "End": "e9622b620a974a999f0339c9578ca7c9",
+      "Id": "2359aaa07fce4894833d349e4c44a3ab",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c68bae2f2d0e403389c948952a8c4f99",
+      "End": "c8b9d8aa5f8a4d6fb25c649414edf715",
+      "Id": "5b54aa66218d4edf9ccabe0ec8ae4b34",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "3.0",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 10000.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.3.7597",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "bf80d8a80f634c998f60d37919358c2a",
+        "Name": "Alignment.CoordinateSystemByStationOffset",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 948.5442457895383,
+        "Y": 420.6214674675616
+      },
+      {
+        "Id": "fa81c81680014358ab89a01883cced2e",
+        "Name": "CoordinateSystem.Origin",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1446.7226849470958,
+        "Y": 414.74325509208006
+      },
+      {
+        "Id": "61c79306b5b0446ea65adbdcccd7a7a6",
+        "Name": "Point.X",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1827.3830020506564,
+        "Y": 347.7156273799927
+      },
+      {
+        "Id": "adc07e64830741438b974382367cbc6e",
+        "Name": "Point.Y",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1825.3152181692474,
+        "Y": 523.9763680824551
+      },
+      {
+        "Id": "3d3aaf25b88441b2a8046b0357da1831",
+        "Name": "List Create",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2235.5406875471836,
+        "Y": 107.3491550940538
+      },
+      {
+        "Id": "09a60f1c077948b2a485963ce1d70fd2",
+        "Name": "Alignments",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -689.5731359865689,
+        "Y": -82.85652991278022
+      },
+      {
+        "Id": "db1ab55c48324423ad19529ac46e7090",
+        "Name": "Document.Current",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -946.5788857481232,
+        "Y": -82.85652991278027
+      },
+      {
+        "Id": "5ca06318886a475dbcb8cf77b156bc88",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2807.2415500972043,
+        "Y": -134.70870396626992
+      },
+      {
+        "Id": "bf2ce94d00214b71aaab1e5074bb9bbf",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2596.9236459619983,
+        "Y": 128.96549406658278
+      },
+      {
+        "Id": "b1349b369f524adaaafb6bd9a3c88d95",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -445.57735325093427,
+        "Y": -81.63909376731226
+      },
+      {
+        "Id": "38570cc4c7604db8b46e105d20be678c",
+        "Name": "Dictionary.ValueAtKey",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 292.30145510515104,
+        "Y": -118.21461268825158
+      },
+      {
+        "Id": "bc0759f6b3b541c39ba5a5bd5b4c4cad",
+        "Name": "String",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 62.19849804216233,
+        "Y": -87.84148847325054
+      },
+      {
+        "Id": "cf104c207ea04a5d9224120f8d38d0b7",
+        "Name": "Dictionary.ValueAtKey",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 292.83295753837274,
+        "Y": 93.25308237360764
+      },
+      {
+        "Id": "7d3d2de371b545818bcc87e130929b47",
+        "Name": "String",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 75.70457617198167,
+        "Y": 138.75799847906876
+      },
+      {
+        "Id": "64768d49cd3f4e20aa0b76203aa4d17b",
+        "Name": "String",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 76.52469019051114,
+        "Y": 338.2530356289809
+      },
+      {
+        "Id": "39c6e30654934224a0e0d5698cd011ae",
+        "Name": "Dictionary.ValueAtKey",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 307.8980132507204,
+        "Y": 308.98759865863656
+      },
+      {
+        "Id": "3a944d69f5e14083b06818d0be3dcd87",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3047.815046064654,
+        "Y": -138.7883083192521
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "31dbf7cc04704713b037f6daba8e952b",
+        "Title": "01_Select Alignment / 选择路线及间距",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "09a60f1c077948b2a485963ce1d70fd2",
+          "db1ab55c48324423ad19529ac46e7090",
+          "b1349b369f524adaaafb6bd9a3c88d95"
+        ],
+        "HasNestedGroups": false,
+        "Left": -956.5788857481232,
+        "Top": -155.85652991278027,
+        "Width": 695.5015324971889,
+        "Height": 206.217436145468,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -82.85652991278027,
+        "InitialHeight": 146.217436145468,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "74310113398143b1ad5bdb6c1619c9cb",
+        "Title": "02 处理词典",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "38570cc4c7604db8b46e105d20be678c",
+          "bc0759f6b3b541c39ba5a5bd5b4c4cad",
+          "cf104c207ea04a5d9224120f8d38d0b7",
+          "7d3d2de371b545818bcc87e130929b47",
+          "64768d49cd3f4e20aa0b76203aa4d17b",
+          "39c6e30654934224a0e0d5698cd011ae"
+        ],
+        "HasNestedGroups": false,
+        "Left": 52.19849804216233,
+        "Top": -191.21461268825158,
+        "Width": 503.69951520855807,
+        "Height": 662.2022113468881,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -118.21461268825158,
+        "InitialHeight": 601.4676483172325,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "dd3e239a0b344bb2a41760b4a33ca1d0",
+        "Title": "03 提取坐标 / Get XY Coordinates",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "bf80d8a80f634c998f60d37919358c2a",
+          "fa81c81680014358ab89a01883cced2e",
+          "61c79306b5b0446ea65adbdcccd7a7a6",
+          "adc07e64830741438b974382367cbc6e",
+          "3d3aaf25b88441b2a8046b0357da1831"
+        ],
+        "HasNestedGroups": false,
+        "Left": 938.5442457895383,
+        "Top": 34.3491550940538,
+        "Width": 1466.9964417576452,
+        "Height": 621.6272129884013,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 107.3491550940538,
+        "InitialHeight": 561.6272129884013,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "7a2dabede6b44a309939d6537c23e084",
+        "Title": "04 整理数据及输出csv",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "5ca06318886a475dbcb8cf77b156bc88",
+          "bf2ce94d00214b71aaab1e5074bb9bbf",
+          "3a944d69f5e14083b06818d0be3dcd87"
+        ],
+        "HasNestedGroups": false,
+        "Left": 2586.9236459619983,
+        "Top": -211.7883083192521,
+        "Width": 645.3914001026556,
+        "Height": 472.7538023858349,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -138.7883083192521,
+        "InitialHeight": 412.7538023858349,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 365.81031195185176,
+    "Y": 379.9265551879829,
+    "Zoom": 0.2515126440170848
+  }
+}

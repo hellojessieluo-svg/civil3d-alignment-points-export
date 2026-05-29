@@ -1,0 +1,18 @@
+# AutoCAD / Civil 3D temporary and backup files
+*.bak
+*.tmp
+*.dwl
+*.dwl2
+
+# Runtime exports
+EXPORT/*
+!EXPORT/.gitkeep
+
+# Local packaging artifacts
+github-package/
+*.zip
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
